@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KwAItek Manager</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header id="main-header" class="hidden">
+      <div class="brand">KwAItek <span>Manager</span></div>
+      <nav>
+        <button data-tab="add" class="nav-btn active">Dodaj roślinę</button>
+        <button data-tab="garden" class="nav-btn">Mój Ogród</button>
+        <button data-tab="planner" class="nav-btn">Planer</button>
+        <button data-tab="chat" class="nav-btn">KwAItkowy Asystent</button>
+      </nav>
+      <button id="reset-app" class="reset-btn">Reset</button>
+    </header>
+
+    <main>
+      <section id="setup-screen" class="screen">
+        <div class="setup-card">
+          <h1>KwAItek Manager</h1>
+          <p class="subtitle">Zarządzaj kwiatami w domu i ogrodzie z pomocą AI</p>
+          <label for="api-key">Wprowadź klucz API Gemini</label>
+          <input type="password" id="api-key" placeholder="Twój klucz API z AI Studio">
+          <button id="save-key">Zapisz klucz i rozpocznij</button>
+          <div id="setup-error" class="error hidden"></div>
+          <p class="hint">Klucz jest przechowywany lokalnie w przeglądarce. <a href="https://aistudio.google.com/app/apikey" target="_blank">Uzyskaj klucz</a>.</p>
+        </div>
+      </section>
+
+      <section id="add-screen" class="screen hidden">
+        <h2>Dodaj nową roślinę</h2>
+        <div class="panel">
+          <div class="photo-area">
+            <label class="upload-box" id="upload-box">
+              <input type="file" id="plant-photo" accept="image/*">
+              <span id="upload-placeholder">Kliknij, aby dodać zdjęcie lub przeciągnij je tutaj</span>
+              <img id="photo-preview" class="hidden" alt="Podgląd zdjęcia">
+            </label>
+            <button id="analyze-btn" class="primary-btn" disabled>Analizuj zdjęcie AI</button>
+          </div>
+          <div class="form-area">
+            <label>Nazwa / gatunek</label>
+            <input type="text" id="plant-name" placeholder="Np. Monstera deliciosa">
+            <label>Stan zdrowia</label>
+            <textarea id="plant-health" placeholder="Ocena zdrowia rośliny..." rows="4"></textarea>
+            <label>Warunki i pielęgnacja</label>
+            <textarea id="plant-care" placeholder="Gdzie postawić, podlewanie, światło, temperatura..." rows="7"></textarea>
+            <label>Diagnostyka / problemy</label>
+            <textarea id="plant-diagnosis" placeholder="Czy roślina jest chora? Jak leczyć?" rows="5"></textarea>
+            <button id="save-plant-btn" class="primary-btn" disabled>Zapisz roślinę</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="garden-screen" class="screen hidden">
+        <h2>Mój Ogród</h2>
+        <div id="garden-grid" class="garden-grid"></div>
+        <div id="empty-garden" class="empty-state hidden">
+          <p>Jeszcze nie dodałeś żadnych roślin. Przejdź do zakładki <strong>Dodaj roślinę</strong>.</p>
+        </div>
+      </section>
+
+      <section id="profile-screen" class="screen hidden">
+        <button id="back-to-garden" class="secondary-btn">← Wróć do ogrodu</button>
+        <div id="profile-content" class="profile-content"></div>
+      </section>
+
+      <section id="planner-screen" class="screen hidden">
+        <h2>Planer (3 miesiące do przodu)</h2>
+        <div class="planner-toolbar">
+          <button id="generate-plan" class="primary-btn">Zaplanuj 3 miesiące z AI</button>
+          <button id="add-event" class="secondary-btn">Dodaj własne wydarzenie</button>
+          <button id="clear-plan" class="reset-btn">Wyczyść plan AI</button>
+        </div>
+        <div id="planner-form" class="planner-form hidden">
+          <h3>Nowe wydarzenie</h3>
+          <label>Data</label>
+          <input type="date" id="event-date">
+          <label>Tytuł</label>
+          <input type="text" id="event-title" placeholder="Np. Przesadzenie monstery">
+          <label>Opis</label>
+          <textarea id="event-desc" placeholder="Szczegóły wydarzenia..." rows="3"></textarea>
+          <label>Roślina (opcjonalnie)</label>
+          <select id="event-plant">
+            <option value="">— brak —</option>
+          </select>
+          <button id="save-event" class="primary-btn">Zapisz wydarzenie</button>
+        </div>
+        <div id="planner-timeline" class="planner-timeline"></div>
+      </section>
+
+      <section id="chat-screen" class="screen hidden">
+        <h2>KwAItkowy Asystent</h2>
+        <div id="chat-messages" class="chat-messages"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Zapytaj o kwiaty, pielęgnację, analizę...">
+          <button id="send-chat" class="primary-btn">Wyślij</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
